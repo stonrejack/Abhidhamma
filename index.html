@@ -96,11 +96,22 @@ header.hero{padding:0 0 18px;background:none}
 .hero-img{display:block;width:100%;max-width:1020px;height:auto;margin:0 auto;border-bottom:2px solid var(--gold)}
 header.hero h1{color:#f6e7c8;margin-top:16px}
 .anchor{background:#1d1509;color:var(--gold)}
-nav.toc{background:rgba(11,9,6,.96);padding:8px 10px}
-nav.toc a{background:#1d1509;color:var(--ink)}
-nav.toc a:hover{background:var(--lotus-soft)}
-nav.toc button{display:inline-block;margin-right:6px;padding:6px 12px;border-radius:999px;background:var(--lotus);border:1px solid var(--lotus);color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
-nav.toc button.ghost{background:#1d1509;color:var(--gold);border-color:var(--line)}
+/* Thanh mục lục gọn: một hàng mỏng, dropdown tự sinh từ các chương (thêm chương mới không làm dài thanh) */
+nav.toc{position:sticky;top:0;z-index:30;background:rgba(11,9,6,.97);border-bottom:1px solid var(--line);padding:6px 10px}
+.toc-bar{max-width:1020px;margin:0 auto;display:flex;align-items:center;gap:8px}
+.toc-spacer{flex:1}
+.toc-count{color:var(--muted);font-size:13px;white-space:nowrap}
+nav.toc button{padding:5px 12px;border-radius:999px;background:var(--gold);border:1px solid var(--gold);color:#0b0906;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+nav.toc button.small{background:#1d1509;color:var(--gold);border-color:var(--line);font-weight:600}
+nav.toc button:hover{filter:brightness(1.12)}
+#tocMenu{display:none;position:absolute;left:10px;top:calc(100% + 6px);width:min(440px,calc(100vw - 20px));max-height:min(70vh,540px);overflow-y:auto;background:#171208;border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 44px rgba(0,0,0,.65);padding:6px}
+#tocMenu.open{display:block}
+#tocMenu a{display:flex;gap:10px;align-items:baseline;padding:9px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14.5px;line-height:1.4}
+#tocMenu a:hover{background:var(--lotus-soft)}
+#tocMenu a.current{background:var(--lotus-soft);outline:1px solid var(--gold)}
+#tocMenu .toc-num{flex:none;min-width:26px;text-align:center;color:#0b0906;background:var(--gold);border-radius:999px;font-size:12.5px;font-weight:700;padding:1px 6px}
+section.chapter{scroll-margin-top:54px}
+@media(max-width:560px){.toc-count{display:none}nav.toc button{padding:5px 10px;font-size:13px}}
 section{padding:0;margin:12px 0;overflow:hidden}
 .chapter-head{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;background:linear-gradient(90deg,#241708,#171208);border:0;padding:14px 18px;font:inherit;cursor:pointer;color:var(--ink)}
 .chapter-head .ch-title{font-family:"Playfair Display","Be Vietnam Pro",serif;font-size:clamp(19px,4vw,25px);font-weight:700;color:#f0c98a}
@@ -149,11 +160,18 @@ footer{color:var(--muted)}
 (Thắng Pháp Tập Yếu Luận làm bản đồ chính; Bộ Pháp Tụ và Bộ Phân Tích làm từ điển tra cứu),
 flashcards, trắc nghiệm có lời giải, và trợ lý hỏi đáp ở góc phải dưới.</p>
 <div class="anchor">Tâm biết cảnh · Tâm sở tô màu · Sắc biến hoại · Niết-bàn tắt phiền não</div></header>
-<nav class="toc" aria-label="Mục lục">
-<a href="#tong-quan">1. Tứ Chân Đế</a><a href="#so-do-hoc">2. Sơ đồ cách học</a>
-<a href="#tam">3. Tâm 89/121</a><a href="#tam-so">4. Tâm sở 52</a>
-<a href="#sac">5. Sắc pháp 28</a><a href="#niet-ban">6. Niết-bàn &amp; lộ tâm</a>
-<a href="#ban-do">7. Bản đồ &amp; tra cứu</a><a href="#on-tap">8. Ôn tập</a><button type="button" id="openAll">Mở tất cả</button><button type="button" id="closeAll" class="ghost">Thu gọn tất cả</button></nav>
+<nav class="toc" aria-label="Mục lục"><div class="toc-bar">
+<button type="button" id="tocBtn" aria-haspopup="true" aria-expanded="false" aria-controls="tocMenu">☰ Mục lục</button>
+<span class="toc-count" id="tocCount"></span><span class="toc-spacer"></span>
+<button type="button" id="openAll" class="small">Mở tất cả</button>
+<button type="button" id="closeAll" class="small">Thu gọn</button>
+</div><div id="tocMenu" role="menu" aria-label="Danh sách chương"></div></nav>
+<!--
+  THÊM CHƯƠNG MỚI: sao chép một khối chương bên dưới, đổi id của <section>,
+  aria-controls/id của .chapter-body và tiêu đề trong .ch-title (đánh số tiếp theo).
+  Mục lục (nút ☰) tự sinh từ các <section class="chapter"> nên chương mới
+  tự xuất hiện trong dropdown, không cần sửa thanh mục lục.
+-->
 <div class="wrap">
 
 <section id="tong-quan" class="chapter open"><button type="button" class="chapter-head" aria-expanded="true" aria-controls="tong-quan-body"><span class="ch-title">1. Tổng quan Tứ Chân Đế <span class="pali">(Paramattha Dhamma)</span></span><span class="ch-toggle">Thu gọn ▴</span></button><div class="chapter-body" id="tong-quan-body">
@@ -793,6 +811,7 @@ const GLOSS = [["Citta", "Tâm — chủ thể biết cảnh"], ["Cetasika", "T�
 /* ---------- Accordion chương: bấm để xem, trang gọn ---------- */
 function setChapter(sec, open) {
   sec.classList.toggle("open", open);
+  if (typeof refreshTocCurrent === "function") refreshTocCurrent();
   const head = sec.querySelector(".chapter-head");
   if (head) {
     head.setAttribute("aria-expanded", open ? "true" : "false");
@@ -823,6 +842,53 @@ document.querySelectorAll('a[href^="#"]').forEach((a) => {
   });
 });
 if (location.hash.length > 1) openAndScroll(location.hash.slice(1));
+
+/* ---------- Mục lục gọn: dropdown tự sinh từ các chương ---------- */
+const tocBtn = document.getElementById("tocBtn");
+const tocMenu = document.getElementById("tocMenu");
+const chapterSecs = [...document.querySelectorAll("section.chapter")];
+document.getElementById("tocCount").textContent = chapterSecs.length + " chương";
+chapterSecs.forEach((sec, i) => {
+  const titleEl = sec.querySelector(".ch-title");
+  const raw = titleEl ? titleEl.textContent.replace(/\s+/g, " ").trim() : sec.id;
+  const title = raw.replace(/^\d+\.\s*/, "");
+  const a = document.createElement("a");
+  a.href = "#" + sec.id;
+  a.setAttribute("role", "menuitem");
+  a.dataset.chapter = sec.id;
+  const num = document.createElement("span"); num.className = "toc-num"; num.textContent = i + 1;
+  const label = document.createElement("span"); label.textContent = title;
+  a.appendChild(num); a.appendChild(label);
+  a.addEventListener("click", (e) => {
+    e.preventDefault();
+    closeTocMenu();
+    openAndScroll(sec.id);
+    history.replaceState(null, "", "#" + sec.id);
+  });
+  tocMenu.appendChild(a);
+});
+function refreshTocCurrent() {
+  document.querySelectorAll("#tocMenu a").forEach((a) => {
+    const sec = document.getElementById(a.dataset.chapter);
+    a.classList.toggle("current", !!(sec && sec.classList.contains("open")));
+  });
+}
+function closeTocMenu() {
+  tocMenu.classList.remove("open");
+  tocBtn.setAttribute("aria-expanded", "false");
+}
+tocBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  const willOpen = !tocMenu.classList.contains("open");
+  tocMenu.classList.toggle("open", willOpen);
+  tocBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+  if (willOpen) refreshTocCurrent();
+});
+document.addEventListener("click", (e) => {
+  if (tocMenu.classList.contains("open") && !e.target.closest("nav.toc")) closeTocMenu();
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeTocMenu(); });
+refreshTocCurrent();
 
 /* ---------- Tabs dùng chung ---------- */
 function wireTabs(btnSel, panelAttr) {

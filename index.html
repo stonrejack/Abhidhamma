@@ -97,14 +97,14 @@ header.hero{padding:0 0 18px;background:none}
 header.hero h1{color:#f6e7c8;margin-top:16px}
 .anchor{background:#1d1509;color:var(--gold)}
 /* Thanh mục lục gọn: một hàng mỏng, dropdown tự sinh từ các chương (thêm chương mới không làm dài thanh) */
-nav.toc{position:sticky;top:0;z-index:30;background:rgba(11,9,6,.97);border-bottom:1px solid var(--line);padding:6px 10px}
+nav.toc{position:sticky;top:0;z-index:30;background:rgba(11,9,6,.97);border-bottom:1px solid var(--line);padding:6px 10px;overflow:visible;white-space:normal}
 .toc-bar{max-width:1020px;margin:0 auto;display:flex;align-items:center;gap:8px}
 .toc-spacer{flex:1}
 .toc-count{color:var(--muted);font-size:13px;white-space:nowrap}
 nav.toc button{padding:5px 12px;border-radius:999px;background:var(--gold);border:1px solid var(--gold);color:#0b0906;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap}
 nav.toc button.small{background:#1d1509;color:var(--gold);border-color:var(--line);font-weight:600}
 nav.toc button:hover{filter:brightness(1.12)}
-#tocMenu{display:none;position:absolute;left:10px;top:calc(100% + 6px);width:min(440px,calc(100vw - 20px));max-height:min(70vh,540px);overflow-y:auto;background:#171208;border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 44px rgba(0,0,0,.65);padding:6px}
+#tocMenu{display:none;position:absolute;left:max(10px,calc(50% - 510px));z-index:40;top:calc(100% + 6px);width:min(440px,calc(100vw - 20px));max-height:min(70vh,540px);overflow-y:auto;background:#171208;border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 44px rgba(0,0,0,.65);padding:6px}
 #tocMenu.open{display:block}
 #tocMenu a{display:flex;gap:10px;align-items:baseline;padding:9px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14.5px;line-height:1.4}
 #tocMenu a:hover{background:var(--lotus-soft)}

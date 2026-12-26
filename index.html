@@ -252,7 +252,7 @@ a{color:var(--walnut)}
 /* Header */
 .site-header{position:sticky;top:0;z-index:60;background:rgba(247,243,233,.97);border-bottom:1px solid var(--line)}
 .header-in{max-width:1440px;margin:0 auto;padding:0 20px;min-height:66px;display:flex;align-items:center;gap:18px}
-.logo{display:flex;align-items:center;gap:11px;text-decoration:none;flex:none}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;flex:none;cursor:pointer}
 .logo-mark{width:40px;height:40px;color:var(--gold);flex:none}
 .logo-text{line-height:1.12}
 .logo-text b{display:block;font-family:"Cormorant Garamond",serif;font-size:23px;letter-spacing:.14em;color:var(--walnut)}
@@ -378,6 +378,7 @@ label.check input{accent-color:var(--gold)}
 /* Footer */
 .site-footer{border-top:1px solid var(--line);background:var(--secondary);margin-top:30px}
 .footer-in{max-width:1440px;margin:0 auto;padding:38px 20px 96px;text-align:center}
+.footer-in .logo{justify-content:center}
 .footer-in .logo-text b{font-size:26px}
 .footer-in p{color:var(--muted);max-width:760px;margin:10px auto;font-size:14.5px}
 .footer-anchor{font-family:"Noto Serif",serif;font-style:italic;color:var(--walnut)}
@@ -1348,7 +1349,7 @@ Khi tra cứu, đối chiếu theo tên tâm và nội dung, không chỉ theo s
 <h3 style="margin-top:16px">Tiến độ</h3><p id="sideProgress">—</p>
 </aside>
 </div>
-<footer class="site-footer"><div class="footer-in"><span class="logo-text"><b>ABHIDHAMMA</b><span>THƯ VIỆN VI DIỆU PHÁP</span></span>
+<footer class="site-footer"><div class="footer-in"><a class="logo" href="#trang-chu" aria-label="Về trang chủ"><span class="logo-text"><b>ABHIDHAMMA</b><span>THƯ VIỆN VI DIỆU PHÁP</span></span></a>
 <p>Thư viện Vi Diệu Pháp Theravāda — học, đọc, tra cứu và ôn tập Abhidhamma một cách có hệ thống, theo Thắng Pháp Tập Yếu Luận, Bộ Pháp Tụ và Bộ Phân Tích. Tiến độ, điểm số và checklist lưu trên trình duyệt của bạn.</p>
 <p class="footer-anchor">Tâm biết cảnh · Tâm sở tô màu · Sắc biến hoại · Niết-bàn tắt phiền não</p></div></footer>
 
@@ -1858,5 +1859,6 @@ async function sendChat() {
 <script>
 (function(){var h=document.querySelector(".hero-scenic");if(!h)return;
 document.querySelectorAll(".lotus-thumb").forEach(function(t){t.src=h.src;});})();
+document.querySelectorAll(".logo").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();history.replaceState(null,"","#trang-chu");window.scrollTo({top:0,behavior:"smooth"});var m=document.querySelector(".main-nav");if(m)m.classList.remove("open");});});
 </script>
 </body></html>

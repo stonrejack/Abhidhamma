@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giáo Lý A Tỳ Đàm — Học &amp; Ôn Tập Vi Diệu Pháp</title>
+<meta name="description" content="Trang học A Tỳ Đàm: Tứ Chân Đế, 89/121 Tâm, 52 Tâm sở, 28 Sắc pháp, Niết-bàn, lộ trình tâm, hệ tài liệu Thắng Pháp Tập Yếu Luận – Bộ Pháp Tụ – Bộ Phân Tích, flashcards, trắc nghiệm và trợ lý chat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#faf5ec; --card:#fffdf7; --ink:#33291d; --muted:#7a6a55;
+  --lotus:#a8542f; --lotus-soft:#f3e2d3; --sage:#5c6b4c; --sage-soft:#e6ead9;
+  --gold:#b8862b; --line:#e7dbc6; --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.65;font-size:16px;overflow-x:hidden}
+h1,h2,h3{font-family:"Playfair Display","Be Vietnam Pro",serif;line-height:1.25}
+a{color:var(--lotus)}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px 96px}
+header.hero{text-align:center;padding:48px 16px 28px;
+  background:radial-gradient(ellipse at 50% -20%,#f6e3c8 0%,var(--paper) 65%)}
+header.hero .lotus{font-size:40px}
+header.hero h1{margin:8px 0 4px;font-size:clamp(28px,6vw,44px)}
+header.hero p{color:var(--muted);max-width:680px;margin:6px auto}
+.anchor{display:inline-block;margin-top:14px;background:var(--card);
+  border:1px solid var(--line);border-radius:999px;padding:8px 18px;
+  font-weight:600;color:var(--lotus)}
+nav.toc{position:sticky;top:0;z-index:20;background:rgba(250,245,236,.96);
+  border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;
+  padding:10px 12px;scrollbar-width:thin}
+nav.toc a{display:inline-block;margin-right:6px;padding:6px 12px;border-radius:999px;
+  background:var(--card);border:1px solid var(--line);color:var(--ink);
+  text-decoration:none;font-size:14px;font-weight:500}
+nav.toc a:hover{background:var(--lotus-soft)}
+section{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px 22px;margin:22px 0;scroll-margin-top:64px}
+section h2{margin-top:0;color:var(--lotus);font-size:clamp(22px,4.5vw,30px)}
+section h3{color:var(--sage);margin:20px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:var(--radius);padding:16px;background:#fff}
+.card .big{font-size:30px;font-weight:700;color:var(--lotus);line-height:1.1}
+.card h4{margin:6px 0 4px}
+.card p{margin:0;color:var(--muted);font-size:14.5px}
+.pali{font-style:italic;color:var(--sage)}
+.note{background:var(--sage-soft);border-radius:10px;padding:12px 16px;margin:14px 0}
+.warn{background:var(--lotus-soft);border-radius:10px;padding:12px 16px;margin:14px 0}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:var(--lotus-soft)}
+td.num{text-align:center;font-weight:700;color:var(--lotus);white-space:nowrap}
+ul.tight li{margin:4px 0}
+.formula{background:#fff;border:1px dashed var(--gold);border-radius:10px;
+  padding:10px 14px;margin:8px 0;font-weight:500}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:12px 0}
+.chip{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.chip b{display:block}
+.chip span{color:var(--muted);font-size:13.5px}
+label.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer}
+label.check input{margin-top:5px;width:18px;height:18px;accent-color:var(--lotus)}
+.progress{height:10px;background:var(--lotus-soft);border-radius:999px;overflow:hidden;margin:8px 0}
+.progress>i{display:block;height:100%;background:var(--lotus);width:0;transition:width .3s}
+button.btn{background:var(--lotus);color:#fff;border:0;border-radius:999px;
+  padding:9px 18px;font:inherit;font-weight:600;cursor:pointer}
+button.btn.secondary{background:var(--sage)}
+button.btn:disabled{opacity:.5;cursor:default}
+input[type=search],select,textarea{font:inherit;border:1px solid var(--line);
+  border-radius:10px;padding:9px 12px;background:#fff;color:var(--ink)}
+/* Flashcards */
+.flash{perspective:900px;height:190px;cursor:pointer;margin:12px 0}
+.flash-inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flash.flipped .flash-inner{transform:rotateY(180deg)}
+.flash-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--radius);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:20px;border:1px solid var(--line)}
+.flash-front{background:linear-gradient(150deg,#f7e8d2,#fff)}
+.flash-back{background:var(--sage-soft);transform:rotateY(180deg)}
+.flash-face .q{font-size:20px;font-weight:700}
+.flash-face .hint{color:var(--muted);font-size:13px;margin-top:8px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+/* Quiz */
+.quiz-q{border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:14px 0;background:#fff}
+.quiz-q h4{margin:0 0 10px}
+.quiz-opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 14px;
+  border:1px solid var(--line);border-radius:10px;background:var(--card);
+  font:inherit;cursor:pointer}
+.quiz-opt.correct{background:var(--sage-soft);border-color:var(--sage);font-weight:600}
+.quiz-opt.wrong{background:#f7ded4;border-color:var(--lotus)}
+.quiz-explain{display:none;margin-top:10px;background:var(--sage-soft);
+  border-radius:10px;padding:10px 14px;font-size:14.5px}
+/* Chat assistant */
+#chatFab{position:fixed;right:18px;bottom:18px;z-index:50;background:var(--lotus);
+  color:#fff;border:0;border-radius:999px;padding:14px 22px;font:inherit;
+  font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(90,50,20,.35)}
+#chatPanel{position:fixed;right:18px;bottom:82px;z-index:50;width:min(400px,calc(100vw - 24px));
+  height:min(580px,calc(100dvh - 110px));background:var(--card);border:1px solid var(--line);
+  border-radius:18px;box-shadow:0 16px 44px rgba(90,50,20,.30);display:none;
+  flex-direction:column;overflow:hidden}
+#chatPanel.open{display:flex}
+.chat-head{background:var(--lotus);color:#fff;padding:14px 16px}
+.chat-head b{display:block;font-size:17px}
+.chat-head span{font-size:13px;opacity:.9}
+.chat-tools{display:flex;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.chat-tools select{flex:1;min-width:140px;padding:7px 10px}
+.chat-tools button{border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:7px 14px;font:inherit;cursor:pointer}
+#chatMsgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:10px 14px;border-radius:14px;white-space:pre-wrap;word-break:break-word;font-size:14.5px}
+.msg.user{align-self:flex-end;background:var(--lotus);color:#fff;border-bottom-right-radius:4px}
+.msg.bot{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.error{align-self:flex-start;background:#f7ded4;border:1px solid var(--lotus)}
+.suggest{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 8px}
+.suggest button{border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;text-align:left}
+.chat-input{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.chat-input textarea{flex:1;resize:none;height:46px}
+footer{color:var(--muted);text-align:center;font-size:14px;padding:10px 16px 30px}
+@media(max-width:560px){section{padding:18px 14px}#chatPanel{right:12px;bottom:76px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="lotus" aria-hidden="true">🪷</div>
+  <h1>Giáo Lý A Tỳ Đàm</h1>
+  <p>Vi Diệu Pháp (Abhidhamma) — trang học và ôn tập: Tứ Chân Đế, Tâm, Tâm sở,
+     Sắc pháp, Niết-bàn, với hệ tài liệu hai lớp và trợ lý hỏi đáp ở góc phải dưới.</p>
+  <div class="anchor">Tâm biết cảnh · Tâm sở tô màu · Sắc biến hoại · Niết-bàn tắt phiền não</div>
+</header>
+
+<nav class="toc" aria-label="Mục lục">
+  <a href="#tong-quan">1. Tứ Chân Đế</a>
+  <a href="#so-do-hoc">2. Sơ đồ cách học</a>
+  <a href="#tam">3. Tâm 89/121</a>
+  <a href="#tam-so">4. Tâm sở 52</a>
+  <a href="#sac">5. Sắc pháp 28</a>
+  <a href="#niet-ban">6. Niết-bàn &amp; lộ tâm</a>
+  <a href="#ban-do">7. Bản đồ &amp; tra cứu</a>
+  <a href="#on-tap">8. Ôn tập</a>
+</nav>
+
+<div class="wrap">
+
+<section id="tong-quan">
+  <h2>1. Tổng quan Tứ Chân Đế <span class="pali">(Paramattha Dhamma)</span></h2>
+  <p>Vi Diệu Pháp phân tích toàn bộ thực tại thành bốn pháp chân đế — những pháp
+     có thực tính riêng, không phải khái niệm quy ước. Ba pháp đầu là <b>hữu vi</b>
+     (do duyên tạo, có sinh – trụ – diệt), pháp cuối là <b>vô vi</b> (không do duyên
+     tạo, không sinh diệt).</p>
+  <div class="grid">
+    <div class="card"><div class="big">89 / 121</div><h4>Tâm <span class="pali">(Citta)</span> — hữu vi</h4>
+      <p>Chủ thể nhận biết đối tượng. 89 tâm khi gộp, 121 khi chia tâm siêu thế theo 5 bậc thiền.</p></div>
+    <div class="card"><div class="big">52</div><h4>Tâm sở <span class="pali">(Cetasika)</span> — hữu vi</h4>
+      <p>Các yếu tố tâm lý đi kèm và “tô màu” cho tâm: thọ, tưởng, tư, tham, sân, trí…</p></div>
+    <div class="card"><div class="big">28</div><h4>Sắc pháp <span class="pali">(Rūpa)</span> — hữu vi</h4>
+      <p>Các yếu tố vật chất vô tri, đặc tính là biến hoại khi nóng lạnh, va chạm…</p></div>
+    <div class="card"><div class="big">1</div><h4>Niết-bàn <span class="pali">(Nibbāna)</span> — vô vi</h4>
+      <p>Chấm dứt hoàn toàn phiền não và khổ đau; đối tượng của tâm đạo và tâm quả siêu thế.</p></div>
+  </div>
+  <div class="note"><b>Cách đọc trang này:</b> học khung tổng thể theo Thắng Pháp Tập Yếu Luận
+    (bản đồ chính), khi cần định nghĩa gốc của một tâm hay tâm sở thì tra Bộ Pháp Tụ và
+    Bộ Phân Tích (từ điển tra cứu) — chi tiết ở mục 7. Không rõ chỗ nào, bấm nút
+    <b>Trợ lý</b> ở góc phải dưới để hỏi.</div>
+</section>
+
+<section id="so-do-hoc">
+  <h2>2. Sơ đồ hướng dẫn cách học — dễ nhớ, không rối</h2>
+  <p><b>Câu neo:</b> “Tâm biết cảnh · Tâm sở tô màu · Sắc biến hoại · Niết-bàn tắt phiền não”.
+     Mọi chi tiết đều treo vào bốn móc này.</p>
+  <h3>Công thức nhớ số</h3>
+  <div class="formula">89 tâm = 54 Dục giới + 15 Sắc giới + 12 Vô sắc giới + 8 Siêu thế</div>
+  <div class="formula">121 tâm = 81 tâm hiệp thế (54 + 15 + 12) + 40 tâm siêu thế (8 × 5 bậc thiền)</div>
+  <div class="formula">52 tâm sở = 13 tợ tha + 14 bất thiện + 25 tịnh hảo</div>
+  <div class="formula">28 sắc = 4 tứ đại + 24 sắc y sinh = 12 sắc thô + 16 sắc tế</div>
+  <div class="formula">4 nguồn sinh sắc: Nghiệp · Tâm · Thời tiết (âm dương) · Vật thực</div>
+  <div class="formula">Lộ tâm rút gọn: Hữu phần → Hướng môn → Thấy/Nghe… → Tiếp thâu → Suy đạt → Xác định → Đổng lực → Na cảnh</div>
+
+  <h3>Vòng học một buổi 25 phút</h3>
+  <ol>
+    <li><b>3 phút — Neo:</b> đọc câu neo và công thức số của chương sắp học.</li>
+    <li><b>10 phút — Bản đồ:</b> đọc chương tương ứng trong Thắng Pháp Tập Yếu Luận, chỉ nắm khung.</li>
+    <li><b>7 phút — Tra cứu:</b> chọn một thuật ngữ, mở Bộ Pháp Tụ/Bộ Phân Tích đọc định nghĩa gốc.</li>
+    <li><b>3 phút — Ví dụ:</b> tự phân tích một việc trong ngày theo Tâm – Tâm sở – Sắc.</li>
+    <li><b>2 phút — Ôn:</b> lật 5 flashcards hoặc làm 3 câu trắc nghiệm ở mục 8.</li>
+  </ol>
+
+  <h3>Ba ví dụ đời sống</h3>
+  <div class="grid">
+    <div class="card"><h4>Thấy món ngon — tâm tham</h4>
+      <p><b>Tâm:</b> nhãn thức thấy màu sắc món ăn, rồi tâm tham dục giới khởi lên.
+      <b>Tâm sở:</b> tham, thọ hỷ, tưởng ghi nhận “ngon”. <b>Sắc:</b> cảnh sắc, thần kinh nhãn.
+      Hướng Niết-bàn: thấy tham chỉ là pháp duyên sinh, không phải “tôi”.</p></div>
+    <div class="card"><h4>Bị chê một câu — tâm sân</h4>
+      <p><b>Tâm:</b> nhĩ thức nghe tiếng, ý môn suy diễn rồi tâm sân khởi.
+      <b>Tâm sở:</b> sân, thọ ưu, ngã mạn bị chạm. <b>Sắc:</b> cảnh thinh, thần kinh nhĩ,
+      thân biểu tri căng cứng. Hướng Niết-bàn: quán thọ ưu sinh diệt, không nuôi đổng lực sân.</p></div>
+    <div class="card"><h4>Bố thí — đại thiện tâm</h4>
+      <p><b>Tâm:</b> đại thiện tâm câu hành hỷ, tương ưng trí.
+      <b>Tâm sở:</b> vô tham, vô sân, tín, niệm, bi, trí tuệ… (38 tâm sở, xem mục 4).
+      <b>Sắc:</b> thân biểu tri trao tặng. Đây là nhân thiện cho quả an vui về sau.</p></div>
+  </div>
+
+  <h3>Quy tắc chống rối</h3>
+  <ul class="tight">
+    <li><b>Tâm ≠ Tâm sở:</b> tâm chỉ biết cảnh; cảm xúc, ý định, tính chất thiện/ác nằm ở tâm sở đi kèm.</li>
+    <li><b>Thiện/ác xét ở tâm sở:</b> cùng thấy một cảnh, tâm có thể thiện, bất thiện hay vô ký tùy tâm sở.</li>
+    <li><b>89 và 121 là một:</b> chỉ khác cách chia tâm siêu thế, không phải hai hệ thống.</li>
+    <li><b>Sắc không biết gì:</b> mắt thấy là nhãn thức biết, thần kinh nhãn chỉ là chỗ nương.</li>
+    <li><b>Đừng học thuộc trước khi hiểu khung:</b> nắm bản đồ rồi mới tra định nghĩa chi tiết.</li>
+    <li><b>Mỗi buổi một chương:</b> học sâu một mục, ôn bằng ví dụ, không nhảy cóc.</li>
+  </ul>
+
+  <h3>Lịch học mẫu 8 ngày</h3>
+  <p>Đánh dấu khi học xong — tiến độ tự lưu trên trình duyệt này.</p>
+  <div class="progress"><i id="schedBar"></i></div>
+  <div id="schedule"></div>
+</section>
+
+<section id="tam">
+  <h2>3. Tâm <span class="pali">(Citta)</span> — 89 / 121 tâm</h2>
+  <p>Tâm phân theo <b>4 cõi (địa vị)</b> và tính chất: bất thiện, vô nhân, thiện,
+     quả, duy tác.</p>
+  <div class="table-scroll"><table>
+    <tr><th>Cõi</th><th>Bất thiện<br><span class="pali">Akusala</span></th>
+        <th>Vô nhân<br><span class="pali">Ahetuka</span></th>
+        <th>Thiện<br><span class="pali">Kusala</span></th>
+        <th>Quả<br><span class="pali">Vipāka</span></th>
+        <th>Duy tác<br><span class="pali">Kiriya</span></th><th>Tổng</th></tr>
+    <tr><td><b>Dục giới</b></td>
+        <td class="num">12</td><td class="num">18</td><td class="num">8</td>
+        <td class="num">8</td><td class="num">8</td><td class="num">54</td></tr>
+    <tr><td></td><td>8 tham, 2 sân, 2 si</td>
+        <td>7 quả bất thiện, 8 quả thiện, 3 duy tác</td>
+        <td>8 đại thiện</td><td>8 đại quả</td><td>8 đại duy tác (A-la-hán)</td><td></td></tr>
+    <tr><td><b>Sắc giới</b></td><td class="num">—</td><td class="num">—</td>
+        <td class="num">5</td><td class="num">5</td><td class="num">5</td><td class="num">15</td></tr>
+    <tr><td></td><td></td><td></td><td>5 bậc thiền sắc giới</td>
+        <td>tái sinh cõi Sắc</td><td>thiền của A-la-hán</td><td></td></tr>
+    <tr><td><b>Vô sắc giới</b></td><td class="num">—</td><td class="num">—</td>
+        <td class="num">4</td><td class="num">4</td><td class="num">4</td><td class="num">12</td></tr>
+    <tr><td></td><td></td><td></td><td>4 tầng thiền vô sắc</td>
+        <td>tái sinh cõi Vô sắc</td><td>thiền của A-la-hán</td><td></td></tr>
+    <tr><td><b>Siêu thế</b></td><td class="num">—</td><td class="num">—</td>
+        <td class="num">4 Đạo</td><td class="num">4 Quả</td><td class="num">—</td><td class="num">8 / 40</td></tr>
+    <tr><td></td><td></td><td></td><td>Tu-đà-hoàn → A-la-hán đạo</td>
+        <td>quả tương ứng</td><td></td><td>× 5 bậc thiền = 40</td></tr>
+  </table></div>
+  <div class="formula">89 = 54 + 15 + 12 + 8 &nbsp;·&nbsp; 121 = 81 hiệp thế + 40 siêu thế (8 × 5)</div>
+  <h3>Lời giải từng nhóm</h3>
+  <ul class="tight">
+    <li><b>12 tâm bất thiện:</b> 8 tâm tham (phân theo thọ hỷ/xả, tà kiến hợp/ly, vô trợ/hữu trợ),
+      2 tâm sân (thọ ưu, có phẫn uất), 2 tâm si (hoài nghi và phóng dật). Đây là nhân của khổ.</li>
+    <li><b>18 tâm vô nhân:</b> không có nhân tham/sân/si hay vô tham/vô sân/vô si đi kèm —
+      ngũ song thức, tiếp thâu, suy đạt, hướng môn… là phần “máy móc” của lộ tâm.</li>
+    <li><b>8 đại thiện / 8 đại quả / 8 đại duy tác:</b> cùng một khuôn 8 (thọ hỷ/xả ×
+      tương ưng/ly trí × vô trợ/hữu trợ); thiện là nhân, quả là kết quả tái sinh và hưởng cảnh,
+      duy tác là hành động của A-la-hán không còn tạo nghiệp.</li>
+    <li><b>15 tâm sắc giới, 12 tâm vô sắc giới:</b> tâm thiền định và quả tái sinh tương ứng;
+      càng lên cao chi thiền càng lặng (tầm, tứ, hỷ lần lượt vắng mặt).</li>
+    <li><b>8 tâm siêu thế:</b> 4 tâm đạo đoạn trừ phiền não theo tầng thánh, 4 tâm quả hưởng
+      Niết-bàn ngay sau đó. Chia theo 5 bậc thiền thành 40, tổng là 121.</li>
+  </ul>
+</section>
+
+<section id="tam-so">
+  <h2>4. Tâm sở <span class="pali">(Cetasika)</span> — đủ 52</h2>
+  <p>Tâm sở sinh diệt cùng tâm, cùng cảnh, cùng chỗ nương. Học tâm sở trước thì
+     ghép vào 89 tâm sẽ không rối: <b>52 = 13 tợ tha + 14 bất thiện + 25 tịnh hảo</b>.</p>
+
+  <h3>13 tâm sở tợ tha <span class="pali">(Aññasamāna)</span> — đi với cả thiện, ác, vô ký</h3>
+  <p><b>7 biến hành</b> <span class="pali">(Sabbacitta-sādhāraṇa)</span> — có mặt trong mọi tâm:</p>
+  <div class="chips" id="cetaBienHanh"></div>
+  <p><b>6 biệt cảnh</b> <span class="pali">(Pakiṇṇaka)</span> — chỉ có trong một số tâm:</p>
+  <div class="chips" id="cetaBietCanh"></div>
+
+  <h3>14 tâm sở bất thiện <span class="pali">(Akusala)</span></h3>
+  <div class="chips" id="cetaBatThien"></div>
+
+  <h3>25 tâm sở tịnh hảo <span class="pali">(Sobhana)</span></h3>
+  <p><b>19 tịnh hảo biến hành</b> — có trong mọi tâm tịnh hảo:</p>
+  <div class="chips" id="cetaTinhHao"></div>
+  <p><b>3 giới phần</b> <span class="pali">(Virati)</span>, <b>2 vô lượng phần</b>
+     <span class="pali">(Appamaññā)</span> và <b>1 trí tuệ</b>:</p>
+  <div class="chips" id="cetaTinhHao2"></div>
+
+  <div class="note"><b>Ví dụ ghép:</b> đại thiện tâm thứ nhất — câu hành hỷ, tương ưng trí,
+    vô trợ — gồm <b>1 tâm + 38 tâm sở</b>: 13 tợ tha + 19 tịnh hảo biến hành + trí tuệ,
+    cộng các tâm sở giới phần/vô lượng phần khi có mặt theo hoàn cảnh (chẳng hạn khi bố thí
+    với tâm bi). Bộ Pháp Tụ đoạn [16]–[65] liệt kê chi tiết thành 56 danh mục — xem mục 7.</div>
+</section>
+
+<section id="sac">
+  <h2>5. Sắc pháp <span class="pali">(Rūpa)</span> — 28 sắc</h2>
+  <h3>4 sắc tứ đại <span class="pali">(Mahābhūta)</span> — nền tảng</h3>
+  <div class="grid">
+    <div class="card"><h4>Địa đại <span class="pali">(Pathavī)</span></h4><p>Cứng, mềm, nặng, nhẹ, nhám, trơn.</p></div>
+    <div class="card"><h4>Thủy đại <span class="pali">(Āpo)</span></h4><p>Kết dính, chảy, thấm, tụ lại.</p></div>
+    <div class="card"><h4>Hỏa đại <span class="pali">(Tejo)</span></h4><p>Nóng, lạnh — nhiệt năng làm chín, làm ấm.</p></div>
+    <div class="card"><h4>Phong đại <span class="pali">(Vāyo)</span></h4><p>Đẩy, căng, chuyển động, nâng đỡ.</p></div>
+  </div>
+  <h3>24 sắc y sinh <span class="pali">(Upādā-rūpa)</span> — nương tứ đại mà sinh</h3>
+  <ul class="tight">
+    <li><b>5 sắc thần kinh:</b> nhãn, nhĩ, tỷ, thiệt, thân — chỗ nương của ngũ thức.</li>
+    <li><b>4 sắc cảnh giới:</b> cảnh sắc (màu/hình), cảnh thinh (âm thanh), cảnh khí (mùi),
+      cảnh vị (vị). Cảnh xúc chính là địa, hỏa, phong đại.</li>
+    <li><b>2 sắc tính:</b> nam tính, nữ tính.</li>
+    <li><b>1 sắc ý vật:</b> căn cứ vật chất cho ý giới và ý thức giới.</li>
+    <li><b>1 sắc mạng quyền:</b> duy trì sự sống của các sắc do nghiệp tạo.</li>
+    <li><b>1 sắc vật thực:</b> chất dinh dưỡng nuôi cơ thể.</li>
+    <li><b>1 sắc hư không (giao giới):</b> khoảng trống phân ranh giới giữa các bọn sắc.</li>
+    <li><b>2 sắc biểu tri:</b> thân biểu tri (cử chỉ) và khẩu biểu tri (lời nói) — do tâm sinh.</li>
+    <li><b>3 sắc đặc biệt:</b> khinh (nhẹ), nhu (mềm mại), thích (dễ thích nghi).</li>
+    <li><b>4 sắc tướng trạng:</b> sanh (khởi sinh), tiến (tiếp diễn), lão (suy tàn),
+      vô thường (hoại diệt).</li>
+  </ul>
+  <div class="formula">24 = 5 thần kinh + 4 cảnh + 2 tính + 1 ý vật + 1 mạng quyền + 1 vật thực
+    + 1 hư không + 2 biểu tri + 3 đặc biệt + 4 tướng trạng</div>
+  <h3>Thô – tế, nguồn gốc, bọn sắc</h3>
+  <ul class="tight">
+    <li><b>12 sắc thô:</b> 5 thần kinh + 7 cảnh giới (4 cảnh + địa/hỏa/phong làm cảnh xúc) —
+      va chạm trực tiếp với giác quan. <b>16 sắc tế:</b> phần còn lại, chỉ ý môn biết.</li>
+    <li><b>4 nguồn gốc sinh sắc:</b> nghiệp, tâm, thời tiết (âm dương), vật thực.
+      Ví dụ: thần kinh nhãn do nghiệp; thân biểu tri do tâm; nhiệt độ cơ thể do thời tiết;
+      dinh dưỡng do vật thực.</li>
+    <li><b>Bọn sắc <span class="pali">(Rūpakalāpa)</span>:</b> sắc không sinh lẻ, luôn sinh
+      thành nhóm tối thiểu 8 sắc (tứ đại + cảnh sắc + cảnh khí + cảnh vị + vật thực).</li>
+    <li><b>Tuổi thọ:</b> một sắc pháp tồn tại <b>17 sát-na tâm</b> — tâm sinh diệt nhanh hơn
+      sắc 17 lần, nên thân trông bền mà thật ra luôn đổi mới.</li>
+  </ul>
+</section>
+
+<section id="niet-ban">
+  <h2>6. Niết-bàn và lộ trình tâm qua 6 cửa</h2>
+  <p><b>Niết-bàn <span class="pali">(Nibbāna)</span></b> là pháp vô vi duy nhất: không sinh,
+     không diệt, là đối tượng của tâm đạo và tâm quả siêu thế, nơi tham sân si tắt hẳn.
+     Phân biệt hữu dư y (A-la-hán còn sống, ngũ uẩn còn) và vô dư y (sau khi viên tịch).</p>
+  <h3>Lộ trình tâm <span class="pali">(Citta-vīthi)</span> rút gọn — cửa mắt</h3>
+  <ol>
+    <li><b>Hữu phần <span class="pali">(Bhavaṅga)</span>:</b> dòng tâm nền khi không có cảnh mới.</li>
+    <li><b>Hướng ngũ môn:</b> tâm quay về phía cảnh sắc vừa chạm thần kinh nhãn.</li>
+    <li><b>Nhãn thức:</b> chỉ thấy màu/hình, chưa biết là gì.</li>
+    <li><b>Tiếp thâu:</b> tiếp nhận cảnh; <b>suy đạt:</b> xét đoán; <b>xác định:</b> quyết định thái độ.</li>
+    <li><b>Đổng lực <span class="pali">(Javana)</span>:</b> 7 sát-na thiện hoặc bất thiện —
+      nơi nghiệp được tạo, chỗ tu tập can thiệp được.</li>
+    <li><b>Na cảnh:</b> ghi nhận cảnh lần cuối (khi cảnh rõ), rồi trở về hữu phần.</li>
+  </ol>
+  <p>Các cửa tai, mũi, lưỡi, thân tương tự; cửa ý bắt đầu bằng hướng ý môn. Hiểu lộ tâm
+     là thấy rõ: phần lớn chuỗi là vô nhân, tự động — chỉ ở đổng lực mới có thiện/ác,
+     nên chánh niệm đặt ngay tại đó.</p>
+</section>
+
+<section id="ban-do">
+  <h2>7. Bản đồ chính &amp; từ điển tra cứu</h2>
+  <h3>Bản đồ chính — Thắng Pháp Tập Yếu Luận <span class="pali">(Abhidhammattha-saṅgaha)</span></h3>
+  <p>Đọc kèm giảng giải của <b>Bhikkhu Bodhi</b> hoặc <b>HT. Tịnh Sự</b> để nắm khung tổng thể.
+     Luận có 9 chương:</p>
+  <ol>
+    <li><b>Chương Tâm</b> <span class="pali">(Citta-saṅgaha)</span> — 89/121 tâm.</li>
+    <li><b>Chương Tâm sở</b> <span class="pali">(Cetasika-saṅgaha)</span> — 52 tâm sở và cách phối hợp.</li>
+    <li><b>Chương Tạp</b> <span class="pali">(Pakiṇṇaka-saṅgaha)</span> — thọ, nhân, nghiệp môn, môn, cảnh, vật.</li>
+    <li><b>Chương Lộ trình tâm</b> <span class="pali">(Vīthi-saṅgaha)</span> — lộ tâm qua 6 cửa.</li>
+    <li><b>Chương Ngoại lộ</b> <span class="pali">(Vīthimutta-saṅgaha)</span> — cõi, tái sinh, nghiệp, tử sinh.</li>
+    <li><b>Chương Sắc pháp</b> <span class="pali">(Rūpa-saṅgaha)</span> — 28 sắc, 4 nguồn gốc,
+      bọn sắc <span class="pali">rūpakalāpa</span>, tuổi thọ 17 sát-na tâm.</li>
+    <li><b>Chương Tập yếu</b> <span class="pali">(Samuccaya-saṅgaha)</span> — bất thiện pháp,
+      bồ đề phần, các nhóm pháp cần đoạn/trưởng dưỡng.</li>
+    <li><b>Chương Duyên hệ</b> <span class="pali">(Paccaya-saṅgaha)</span> — duyên khởi và 24 duyên.</li>
+    <li><b>Chương Đề mục tu tập</b> <span class="pali">(Kammaṭṭhāna-saṅgaha)</span> — chỉ và quán.</li>
+  </ol>
+
+  <h3>Từ điển tra cứu — Bộ Pháp Tụ <span class="pali">(Dhammasaṅgaṇī)</span></h3>
+  <p>Bộ đầu của Tạng Vi Diệu Pháp, mở đầu bằng mẫu đề (mātikā), gồm 4 thiên:</p>
+  <ol>
+    <li><b>Thiên Tâm sinh</b> <span class="pali">(Cittuppāda-kaṇḍa)</span> — phân tích từng tâm và tâm sở kèm theo.</li>
+    <li><b>Thiên Sắc</b> <span class="pali">(Rūpa-kaṇḍa)</span> — 28 sắc pháp chi tiết.</li>
+    <li><b>Thiên Yếu lược</b> <span class="pali">(Nikkhepa-kaṇḍa)</span> — tóm lược các pháp theo mẫu đề.</li>
+    <li><b>Thiên Chú giải</b> <span class="pali">(Aṭṭhakathā-kaṇḍa)</span> — giải nghĩa thuật ngữ.</li>
+  </ol>
+
+  <h3>Từ điển tra cứu — Bộ Phân Tích <span class="pali">(Vibhaṅga)</span></h3>
+  <p>18 chương phân tích từng nhóm pháp theo Kinh tạng, Vi Diệu Pháp và vấn đáp:</p>
+  <ol>
+    <li>Uẩn <span class="pali">(Khandha)</span></li>
+    <li>Xứ <span class="pali">(Āyatana)</span></li>
+    <li>Giới <span class="pali">(Dhātu)</span></li>
+    <li>Đế <span class="pali">(Sacca)</span> — Tứ Thánh Đế</li>
+    <li>Quyền <span class="pali">(Indriya)</span></li>
+    <li>Duyên khởi <span class="pali">(Paṭiccasamuppāda)</span></li>
+    <li>Niệm xứ <span class="pali">(Satipaṭṭhāna)</span></li>
+    <li>Chánh cần <span class="pali">(Sammappadhāna)</span></li>
+    <li>Thần túc <span class="pali">(Iddhipāda)</span></li>
+    <li>Giác chi <span class="pali">(Bojjhaṅga)</span></li>
+    <li>Đạo chi <span class="pali">(Maggaṅga)</span></li>
+    <li>Thiền <span class="pali">(Jhāna)</span></li>
+    <li>Vô lượng <span class="pali">(Appamaññā)</span></li>
+    <li>Học giới <span class="pali">(Sikkhāpada)</span></li>
+    <li>Vô ngại giải <span class="pali">(Paṭisambhidā)</span></li>
+    <li>Trí <span class="pali">(Ñāṇa)</span></li>
+    <li>Tiểu sự <span class="pali">(Khuddaka-vatthu)</span></li>
+    <li>Pháp tâm <span class="pali">(Dhammahadaya)</span></li>
+  </ol>
+
+  <div class="note"><b>Mẫu tra cứu:</b> muốn hiểu tận gốc đại thiện tâm câu hành hỷ tương ưng trí,
+    mở <b>Bộ Pháp Tụ đoạn [16]–[65]</b>: đoạn [16] nêu tâm cùng các pháp đi kèm, các đoạn sau
+    định nghĩa từng pháp một, tổng cộng <b>56 danh mục</b> (1 tâm + 38 tâm sở, một số tâm sở
+    được tách chi tiết thêm). Đọc theo trình tự: khung ở Thắng Pháp Tập Yếu Luận chương I–II,
+    định nghĩa gốc ở Bộ Pháp Tụ, đối chiếu phân tích ở Bộ Phân Tích chương Uẩn/Xứ.
+    Số đoạn [16]–[65] theo bản đang đọc; ấn bản khác có thể đánh số lệch.</div>
+  <p><i>Nội dung trang diễn giải lại bằng lời riêng, ghi nguồn và số đoạn để tra cứu,
+     không sao chép nguyên văn dài từ sách.</i></p>
+</section>
+
+<section id="on-tap">
+  <h2>8. Ôn tập</h2>
+
+  <h3>Thẻ ghi nhớ (bấm để lật)</h3>
+  <div class="flash" id="flash" role="button" tabindex="0" aria-label="Thẻ ghi nhớ, bấm để lật">
+    <div class="flash-inner">
+      <div class="flash-face flash-front"><div class="q" id="flashQ"></div>
+        <div class="hint">Bấm để xem đáp án</div></div>
+      <div class="flash-face flash-back"><div id="flashA"></div>
+        <div class="hint">Bấm để quay lại câu hỏi</div></div>
+    </div>
+  </div>
+  <div class="row">
+    <button class="btn secondary" id="flashPrev">← Thẻ trước</button>
+    <span id="flashCount"></span>
+    <button class="btn" id="flashNext">Thẻ tiếp →</button>
+    <button class="btn secondary" id="flashShuffle">Trộn thẻ</button>
+  </div>
+
+  <h3>Trắc nghiệm có lời giải</h3>
+  <div class="row"><b id="quizScore">Chưa làm câu nào.</b>
+    <button class="btn secondary" id="quizReset">Làm lại từ đầu</button></div>
+  <div id="quiz"></div>
+
+  <h3>Checklist tự kiểm tra</h3>
+  <div class="progress"><i id="checkBar"></i></div>
+  <div id="checklist"></div>
+
+  <h3>Thuật ngữ Pāli – Việt</h3>
+  <div class="row">
+    <input type="search" id="glossSearch" placeholder="Tra thuật ngữ… ví dụ: javana, đổng lực, rūpa"
+      style="flex:1;min-width:220px" aria-label="Tra thuật ngữ">
+  </div>
+  <div class="chips" id="glossary"></div>
+</section>
+
+<footer>
+  Trang học A Tỳ Đàm — Thắng Pháp Tập Yếu Luận (Bhikkhu Bodhi / HT. Tịnh Sự) làm bản đồ chính;
+  Bộ Pháp Tụ và Bộ Phân Tích làm từ điển tra cứu. Tiến độ ôn tập lưu trên trình duyệt của bạn.
+</footer>
+</div>
+
+<button id="chatFab" aria-haspopup="dialog">💬 Trợ lý</button>
+<div id="chatPanel" role="dialog" aria-label="Trợ lý chat giáo lý A Tỳ Đàm">
+  <div class="chat-head">
+    <b>Trợ lý A Tỳ Đàm</b>
+    <span>Hỏi mọi điều về giáo lý — trả lời theo Thắng Pháp Tập Yếu Luận, Bộ Pháp Tụ, Bộ Phân Tích.</span>
+  </div>
+  <div class="chat-tools">
+    <select id="chatModel" aria-label="Chọn model">
+      <option value="deepseek-chat">deepseek-chat (nhanh)</option>
+      <option value="deepseek-reasoner">deepseek-reasoner (suy luận sâu)</option>
+    </select>
+    <button id="chatStop" disabled>Dừng</button>
+    <button id="chatClear">Xóa trò chuyện</button>
+    <button id="chatClose">Đóng</button>
+  </div>
+  <div id="chatMsgs"></div>
+  <div class="suggest" id="chatSuggest"></div>
+  <form class="chat-input" id="chatForm">
+    <textarea id="chatText" placeholder="Hỏi về giáo lý… ví dụ: 38 tâm sở của đại thiện tâm gồm những gì?"
+      aria-label="Câu hỏi"></textarea>
+    <button class="btn" type="submit" id="chatSend">Gửi</button>
+  </form>
+</div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+
+/* ---------- Dữ liệu tâm sở: [tên Việt, Pāli, giải thích ngắn] ---------- */
+const CETA = {
+  bienHanh: [
+    ["Xúc","Phassa","Chạm giữa căn, cảnh và thức"],
+    ["Thọ","Vedanā","Cảm giác hỷ, ưu, xả"],
+    ["Tưởng","Saññā","Ghi nhận, nhận diện dấu hiệu cảnh"],
+    ["Tư","Cetanā","Ý muốn, thúc đẩy tạo nghiệp"],
+    ["Nhất tâm","Ekaggatā","Tập trung vào một cảnh"],
+    ["Mạng quyền","Jīvitindriya","Duy trì sự sống của danh pháp"],
+    ["Tác ý","Manasikāra","Hướng tâm về cảnh"]
+  ],
+  bietCanh: [
+    ["Tầm","Vitakka","Hướng tâm tới cảnh, đặt tâm lên cảnh"],
+    ["Tứ","Vicāra","Giữ tâm quanh cảnh, quán sát cảnh"],
+    ["Thắng giải","Adhimokkha","Quyết định, tin chắc nơi cảnh"],
+    ["Cần","Viriya","Tinh tấn, nỗ lực"],
+    ["Hỷ","Pīti","Vui thích, phấn chấn với cảnh"],
+    ["Dục","Chanda","Mong muốn làm, muốn đạt cảnh"]
+  ],
+  batThien: [
+    ["Si","Moha","Không biết rõ thực tính pháp"],
+    ["Vô tàm","Ahirika","Không hổ thẹn khi làm ác"],
+    ["Vô úy","Anottappa","Không sợ hậu quả của ác"],
+    ["Phóng dật","Uddhacca","Tâm dao động, không yên"],
+    ["Tham","Lobha","Dính mắc, muốn chiếm hữu cảnh"],
+    ["Tà kiến","Diṭṭhi","Hiểu sai, chấp thường/đoạn"],
+    ["Ngã mạn","Māna","So sánh hơn, bằng, kém"],
+    ["Sân","Dosa","Chống đối, bực bội, muốn phá hoại"],
+    ["Tật","Issā","Ganh tỵ với thành công của người"],
+    ["Lận","Macchariya","Bỏn xẻn, không muốn chia sẻ"],
+    ["Hối","Kukkucca","Hối hận, ray rứt việc đã làm/chưa làm"],
+    ["Hôn trầm","Thīna","Tâm co rút, uể oải"],
+    ["Thụy miên","Middha","Tâm sở buồn ngủ, nặng nề"],
+    ["Hoài nghi","Vicikicchā","Nghi ngờ Tam bảo, nhân quả"]
+  ],
+  tinhHao: [
+    ["Tín","Saddhā","Tin tưởng, trong sáng nơi đối tượng"],
+    ["Niệm","Sati","Ghi nhớ, không quên cảnh thiện"],
+    ["Tàm","Hiri","Hổ thẹn khi làm ác"],
+    ["Úy","Ottappa","Sợ hậu quả của ác"],
+    ["Vô tham","Alobha","Không dính mắc, buông xả"],
+    ["Vô sân","Adosa","Không chống đối; nền của từ"],
+    ["Trung hòa (Xả)","Tatramajjhattatā","Quân bình, không thiên lệch"],
+    ["Tịnh thân","Kāya-passaddhi","Thân tâm sở yên tịnh"],
+    ["Tịnh tâm","Citta-passaddhi","Tâm yên tịnh"],
+    ["Khinh thân","Kāya-lahutā","Tâm sở nhẹ nhàng"],
+    ["Khinh tâm","Citta-lahutā","Tâm nhẹ nhàng"],
+    ["Nhu thân","Kāya-mudutā","Tâm sở mềm mại"],
+    ["Nhu tâm","Citta-mudutā","Tâm mềm mại"],
+    ["Thích thân","Kāya-kammaññatā","Tâm sở dễ thích nghi, khéo việc"],
+    ["Thích tâm","Citta-kammaññatā","Tâm dễ thích nghi"],
+    ["Thuần thân","Kāya-pāguññatā","Tâm sở thuần thục, khỏe"],
+    ["Thuần tâm","Citta-pāguññatā","Tâm thuần thục"],
+    ["Chánh thân","Kāya-ujjukatā","Tâm sở ngay thẳng"],
+    ["Chánh tâm","Citta-ujjukatā","Tâm ngay thẳng"]
+  ],
+  tinhHao2: [
+    ["Chánh ngữ","Sammā-vācā","Giới phần: kiêng nói dối, chia rẽ, thô ác, phù phiếm"],
+    ["Chánh nghiệp","Sammā-kammanta","Giới phần: kiêng sát, đạo, tà dâm"],
+    ["Chánh mạng","Sammā-ājīva","Giới phần: nuôi mạng chân chính"],
+    ["Bi","Karuṇā","Vô lượng phần: muốn chúng sinh hết khổ"],
+    ["Tùy hỷ","Muditā","Vô lượng phần: vui theo phước của người"],
+    ["Trí tuệ","Paññā","Thấy rõ thực tính; vô si, nhân thứ ba của thiện"]
+  ]
+};
+function renderChips(el, items) {
+  el.innerHTML = items.map(([vi, pali, gloss]) =>
+    `<div class="chip"><b>${vi} <span class="pali">(${pali})</span></b><span>${gloss}</span></div>`
+  ).join("");
+}
+renderChips($("cetaBienHanh"), CETA.bienHanh);
+renderChips($("cetaBietCanh"), CETA.bietCanh);
+renderChips($("cetaBatThien"), CETA.batThien);
+renderChips($("cetaTinhHao"), CETA.tinhHao);
+renderChips($("cetaTinhHao2"), CETA.tinhHao2);
+
+/* ---------- Lịch 8 ngày + checklist (lưu localStorage) ---------- */
+const SCHEDULE = [
+  "Ngày 1: Tứ Chân Đế và câu neo; đọc Thắng Pháp Tập Yếu Luận chương I (Tâm) phần tổng quan.",
+  "Ngày 2: 13 tâm sở tợ tha — thuộc tên, hiểu chức năng từng tâm sở.",
+  "Ngày 3: 14 tâm sở bất thiện và 12 tâm bất thiện; phân tích một ví dụ tham, một ví dụ sân.",
+  "Ngày 4: 25 tâm sở tịnh hảo và 8 đại thiện tâm; tra Bộ Pháp Tụ [16]–[65].",
+  "Ngày 5: 18 tâm vô nhân và lộ trình tâm qua 6 cửa.",
+  "Ngày 6: Tâm sắc giới, vô sắc giới, siêu thế; ôn công thức 89/121.",
+  "Ngày 7: 28 sắc pháp, 4 nguồn gốc, bọn sắc, 17 sát-na (chương VI bản đồ chính).",
+  "Ngày 8: Niết-bàn, ôn toàn bộ bằng flashcards và trắc nghiệm; ghi lại chỗ chưa rõ để hỏi trợ lý."
+];
+const CHECKS = [
+  "Nói được câu neo và giải thích từng vế bằng ví dụ.",
+  "Tính được 89 và 121 từ các nhóm tâm mà không nhìn bảng.",
+  "Kể đủ 52 tâm sở theo 3 nhóm 13 + 14 + 25.",
+  "Kể đủ 28 sắc theo 4 tứ đại + 24 y sinh và 4 nguồn gốc.",
+  "Phân tích được một việc trong ngày theo Tâm – Tâm sở – Sắc.",
+  "Biết mở đúng chương/đoạn tra cứu ở cả ba lớp tài liệu."
+];
+function renderChecks(el, items, key, barId) {
+  const saved = store.get(key, {});
+  el.innerHTML = "";
+  items.forEach((text, i) => {
+    const label = document.createElement("label");
+    label.className = "check";
+    const box = document.createElement("input");
+    box.type = "checkbox"; box.checked = !!saved[i];
+    box.addEventListener("change", () => {
+      const s = store.get(key, {}); s[i] = box.checked; store.set(key, s); updateBar();
+    });
+    label.append(box, document.createTextNode(text));
+    el.appendChild(label);
+  });
+  function updateBar() {
+    const s = store.get(key, {});
+    const done = items.filter((_, i) => s[i]).length;
+    $(barId).style.width = (done / items.length * 100) + "%";
+  }
+  updateBar();
+}
+renderChecks($("schedule"), SCHEDULE, "abhi-schedule", "schedBar");
+renderChecks($("checklist"), CHECKS, "abhi-checklist", "checkBar");
+</script>
+<script>
+"use strict";
+/* ---------- Flashcards ---------- */
+const FLASH = [
+  ["Tứ Chân Đế gồm những gì?", "Tâm (89/121), Tâm sở (52), Sắc pháp (28) — hữu vi; Niết-bàn (1) — vô vi."],
+  ["Công thức 89 tâm?", "54 Dục giới + 15 Sắc giới + 12 Vô sắc giới + 8 Siêu thế."],
+  ["Vì sao có 121 tâm?", "8 tâm siêu thế chia theo 5 bậc thiền thành 40; 81 hiệp thế + 40 = 121."],
+  ["52 tâm sở chia thế nào?", "13 tợ tha (7 biến hành + 6 biệt cảnh) + 14 bất thiện + 25 tịnh hảo."],
+  ["7 tâm sở biến hành?", "Xúc, Thọ, Tưởng, Tư, Nhất tâm, Mạng quyền, Tác ý — có trong mọi tâm."],
+  ["28 sắc chia thế nào?", "4 tứ đại + 24 y sinh; cũng là 12 thô + 16 tế."],
+  ["4 nguồn sinh sắc?", "Nghiệp, Tâm, Thời tiết (âm dương), Vật thực."],
+  ["Tuổi thọ sắc pháp?", "17 sát-na tâm."],
+  ["Bọn sắc (rūpakalāpa) tối thiểu?", "8 sắc: tứ đại + cảnh sắc, cảnh khí, cảnh vị, vật thực."],
+  ["Đổng lực (javana) là gì?", "7 sát-na thiện/bất thiện trong lộ tâm, nơi nghiệp được tạo."],
+  ["Đại thiện tâm 1 có bao nhiêu tâm sở?", "38 tâm sở: 13 tợ tha + 19 tịnh hảo biến hành + trí tuệ và giới/vô lượng phần khi có mặt."],
+  ["Tra định nghĩa gốc đại thiện tâm ở đâu?", "Bộ Pháp Tụ đoạn [16]–[65], 56 danh mục (số đoạn tùy ấn bản)."],
+  ["Bản đồ chính là sách nào?", "Thắng Pháp Tập Yếu Luận, giảng giải Bhikkhu Bodhi / HT. Tịnh Sự — 9 chương."],
+  ["Câu neo của trang?", "Tâm biết cảnh · Tâm sở tô màu · Sắc biến hoại · Niết-bàn tắt phiền não."]
+];
+let flashOrder = FLASH.map((_, i) => i), flashIdx = 0;
+function showFlash() {
+  const [q, a] = FLASH[flashOrder[flashIdx]];
+  document.getElementById("flashQ").textContent = q;
+  document.getElementById("flashA").textContent = a;
+  document.getElementById("flashCount").textContent =
+    "Thẻ " + (flashIdx + 1) + " / " + FLASH.length;
+  document.getElementById("flash").classList.remove("flipped");
+}
+document.getElementById("flash").addEventListener("click", function () {
+  this.classList.toggle("flipped");
+});
+document.getElementById("flashNext").onclick = () => {
+  flashIdx = (flashIdx + 1) % FLASH.length; showFlash();
+};
+document.getElementById("flashPrev").onclick = () => {
+  flashIdx = (flashIdx - 1 + FLASH.length) % FLASH.length; showFlash();
+};
+document.getElementById("flashShuffle").onclick = () => {
+  flashOrder.sort(() => Math.random() - 0.5); flashIdx = 0; showFlash();
+};
+showFlash();
+
+/* ---------- Trắc nghiệm ---------- */
+const QUIZ = [
+  ["Tâm dục giới có bao nhiêu tâm?", ["48", "54", "59", "81"], 1,
+   "54 = 12 bất thiện + 18 vô nhân + 8 đại thiện + 8 đại quả + 8 đại duy tác."],
+  ["121 tâm khác 89 tâm ở điểm nào?", ["Thêm tâm vô nhân", "Chia tâm siêu thế theo 5 bậc thiền",
+    "Thêm cõi thứ năm", "Tính cả tâm sở"], 1,
+   "8 tâm siêu thế × 5 bậc thiền = 40; 81 tâm hiệp thế + 40 = 121."],
+  ["Tâm sở nào có mặt trong mọi tâm?", ["Hỷ", "Tầm", "Xúc", "Dục"], 2,
+   "Xúc thuộc 7 biến hành. Hỷ, tầm, dục là biệt cảnh, chỉ có trong một số tâm."],
+  ["52 tâm sở gồm:", ["13 tợ tha + 14 bất thiện + 25 tịnh hảo", "10 + 20 + 22",
+    "7 + 20 + 25", "13 + 12 + 27"], 0,
+   "13 tợ tha, 14 bất thiện, 25 tịnh hảo (19 biến hành + 3 giới phần + 2 vô lượng + trí tuệ)."],
+  ["Cảnh xúc gồm những đại nào?", ["Địa, thủy, hỏa", "Địa, hỏa, phong",
+    "Thủy, hỏa, phong", "Cả tứ đại"], 1,
+   "Thủy đại không làm cảnh xúc trực tiếp; xúc chạm biết cứng/mềm (địa), nóng/lạnh (hỏa), căng/đẩy (phong)."],
+  ["Sắc nào do tâm sinh?", ["Thần kinh nhãn", "Mạng quyền", "Thân biểu tri", "Sắc tính"], 2,
+   "Thân và khẩu biểu tri do tâm sinh. Thần kinh, mạng quyền, sắc tính do nghiệp."],
+  ["Tuổi thọ của một sắc pháp là:", ["1 sát-na tâm", "7 sát-na tâm", "17 sát-na tâm", "100 sát-na tâm"], 2,
+   "Sắc tồn tại 17 sát-na tâm; tâm sinh diệt nhanh hơn sắc 17 lần."],
+  ["Trong lộ tâm, nghiệp được tạo ở giai đoạn nào?", ["Nhãn thức", "Tiếp thâu", "Đổng lực", "Na cảnh"], 2,
+   "Đổng lực (javana) 7 sát-na là nơi tâm thiện/bất thiện tạo nghiệp; các giai đoạn trước là vô nhân."],
+  ["Pháp vô vi duy nhất là:", ["Hư không", "Niết-bàn", "Mạng quyền", "Tâm quả siêu thế"], 1,
+   "Chỉ Niết-bàn là vô vi. Hư không trong 28 sắc là sắc giao giới, vẫn hữu vi."],
+  ["Thắng Pháp Tập Yếu Luận có mấy chương?", ["7", "8", "9", "18"], 2,
+   "9 chương: Tâm, Tâm sở, Tạp, Lộ trình tâm, Ngoại lộ, Sắc, Tập yếu, Duyên hệ, Đề mục tu tập. 18 là số chương Bộ Phân Tích."],
+  ["Bộ Pháp Tụ đoạn [16]–[65] nói về:", ["28 sắc pháp", "Đại thiện tâm và 56 danh mục",
+    "24 duyên", "5 bậc thiền"], 1,
+   "Đoạn [16] nêu đại thiện tâm cùng pháp đi kèm, các đoạn sau định nghĩa từng pháp, tổng 56 danh mục."],
+  ["Tâm duy tác của A-la-hán khác tâm thiện ở chỗ:", ["Không có tâm sở", "Không tạo nghiệp quả",
+    "Luôn câu hành hỷ", "Thuộc cõi sắc giới"], 1,
+   "Duy tác (kiriya) chỉ thực hiện chức năng, không còn là nhân sinh quả vì phiền não đã đoạn tận."]
+];
+const quizEl = document.getElementById("quiz");
+let quizState = JSON.parse(localStorage.getItem("abhi-quiz") || "{}");
+function renderQuiz() {
+  quizEl.innerHTML = "";
+  let answered = 0, correct = 0;
+  QUIZ.forEach(([q, opts, ans, explain], qi) => {
+    const box = document.createElement("div"); box.className = "quiz-q";
+    const h = document.createElement("h4"); h.textContent = "Câu " + (qi + 1) + ". " + q;
+    box.appendChild(h);
+    const ex = document.createElement("div"); ex.className = "quiz-explain";
+    ex.textContent = "Lời giải: " + explain;
+    opts.forEach((opt, oi) => {
+      const b = document.createElement("button"); b.className = "quiz-opt";
+      b.textContent = ["A", "B", "C", "D"][oi] + ". " + opt;
+      if (quizState[qi] !== undefined) {
+        b.disabled = true;
+        if (oi === ans) b.classList.add("correct");
+        else if (oi === quizState[qi]) b.classList.add("wrong");
+      }
+      b.onclick = () => {
+        quizState[qi] = oi;
+        localStorage.setItem("abhi-quiz", JSON.stringify(quizState));
+        renderQuiz();
+      };
+      box.appendChild(b);
+    });
+    if (quizState[qi] !== undefined) {
+      answered++; if (quizState[qi] === ans) correct++;
+      ex.style.display = "block";
+    }
+    box.appendChild(ex);
+    quizEl.appendChild(box);
+  });
+  document.getElementById("quizScore").textContent = answered
+    ? "Đã làm " + answered + "/" + QUIZ.length + " câu · Đúng " + correct + " câu."
+    : "Chưa làm câu nào.";
+}
+document.getElementById("quizReset").onclick = () => {
+  quizState = {}; localStorage.removeItem("abhi-quiz"); renderQuiz();
+};
+renderQuiz();
+
+/* ---------- Thuật ngữ ---------- */
+const GLOSS = [
+  ["Citta","Tâm — chủ thể biết cảnh"],["Cetasika","Tâm sở — yếu tố đi kèm tâm"],
+  ["Rūpa","Sắc pháp — vật chất vô tri"],["Nibbāna","Niết-bàn — pháp vô vi, tắt phiền não"],
+  ["Paramattha","Chân đế, thực tính pháp"],["Kusala","Thiện"],["Akusala","Bất thiện"],
+  ["Vipāka","Quả, dị thục"],["Kiriya","Duy tác — hành động không tạo nghiệp"],
+  ["Ahetuka","Vô nhân"],["Kāmāvacara","Dục giới"],["Rūpāvacara","Sắc giới"],
+  ["Arūpāvacara","Vô sắc giới"],["Lokuttara","Siêu thế"],
+  ["Phassa","Xúc"],["Vedanā","Thọ"],["Saññā","Tưởng"],["Cetanā","Tư, ý muốn tạo nghiệp"],
+  ["Lobha","Tham"],["Dosa","Sân"],["Moha","Si"],["Saddhā","Tín"],["Sati","Niệm"],
+  ["Paññā","Trí tuệ"],["Karuṇā","Bi"],["Muditā","Tùy hỷ"],
+  ["Mahābhūta","Tứ đại"],["Rūpakalāpa","Bọn sắc"],["Bhavaṅga","Hữu phần — dòng tâm nền"],
+  ["Javana","Đổng lực — giai đoạn tạo nghiệp"],["Vīthi","Lộ trình tâm"],
+  ["Paṭiccasamuppāda","Duyên khởi"],["Paccaya","Duyên — 24 duyên"],
+  ["Kamma","Nghiệp"],["Jhāna","Thiền định"],["Magga","Đạo — tâm đạo siêu thế"],
+  ["Phala","Quả siêu thế"],["Dhammasaṅgaṇī","Bộ Pháp Tụ"],["Vibhaṅga","Bộ Phân Tích"],
+  ["Abhidhammattha-saṅgaha","Thắng Pháp Tập Yếu Luận"]
+];
+function renderGloss(filter) {
+  const f = (filter || "").trim().toLowerCase();
+  const items = GLOSS.filter(([p, v]) =>
+    !f || p.toLowerCase().includes(f) || v.toLowerCase().includes(f));
+  document.getElementById("glossary").innerHTML = items.length
+    ? items.map(([p, v]) =>
+        `<div class="chip"><b class="pali">${p}</b><span>${v}</span></div>`).join("")
+    : "<p>Không tìm thấy thuật ngữ. Thử hỏi trợ lý ở góc phải dưới.</p>";
+}
+document.getElementById("glossSearch").addEventListener("input", (e) => renderGloss(e.target.value));
+renderGloss("");
+
+/* ---------- Trợ lý chat (gọi /api/chat, key nằm trên Vercel) ---------- */
+const SUGGEST = [
+  "Giải thích 38 tâm sở của đại thiện tâm",
+  "Vì sao 89 tâm lại thành 121 tâm?",
+  "Phân tích một lần bị chê theo lộ trình tâm",
+  "28 sắc pháp nhớ thế nào cho không rối?",
+  "Bộ Pháp Tụ [16]–[65] đọc ra sao?"
+];
+const msgsEl = document.getElementById("chatMsgs");
+let history = [], aborter = null, busy = false;
+function addMsg(text, cls) {
+  const d = document.createElement("div");
+  d.className = "msg " + cls; d.textContent = text;
+  msgsEl.appendChild(d); msgsEl.scrollTop = msgsEl.scrollHeight;
+  return d;
+}
+addMsg("Chào bạn. Hỏi mình bất cứ điều gì về giáo lý A Tỳ Đàm — Tâm, Tâm sở, " +
+  "Sắc pháp, Niết-bàn, lộ trình tâm, hay cách tra Thắng Pháp Tập Yếu Luận, " +
+  "Bộ Pháp Tụ, Bộ Phân Tích.", "bot");
+const suggestEl = document.getElementById("chatSuggest");
+SUGGEST.forEach((s) => {
+  const b = document.createElement("button"); b.textContent = s;
+  b.onclick = () => { document.getElementById("chatText").value = s; sendChat(); };
+  suggestEl.appendChild(b);
+});
+document.getElementById("chatFab").onclick = () =>
+  document.getElementById("chatPanel").classList.toggle("open");
+document.getElementById("chatClose").onclick = () =>
+  document.getElementById("chatPanel").classList.remove("open");
+document.getElementById("chatClear").onclick = () => {
+  history = []; msgsEl.innerHTML = "";
+  addMsg("Đã xóa cuộc trò chuyện. Bạn muốn hỏi điều gì về giáo lý?", "bot");
+};
+document.getElementById("chatStop").onclick = () => { if (aborter) aborter.abort(); };
+document.getElementById("chatForm").addEventListener("submit", (e) => {
+  e.preventDefault(); sendChat();
+});
+document.getElementById("chatText").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendChat(); }
+});
+async function sendChat() {
+  if (busy) return;
+  const input = document.getElementById("chatText");
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = "";
+  addMsg(text, "user");
+  history.push({ role: "user", content: text });
+  if (history.length > 20) history = history.slice(-20);
+  busy = true;
+  const sendBtn = document.getElementById("chatSend");
+  const stopBtn = document.getElementById("chatStop");
+  sendBtn.disabled = true; stopBtn.disabled = false;
+  const bubble = addMsg("Đang suy nghĩ…", "bot");
+  aborter = new AbortController();
+  let reply = "";
+  try {
+    const res = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: document.getElementById("chatModel").value,
+        messages: history
+      }),
+      signal: aborter.signal
+    });
+    const type = res.headers.get("Content-Type") || "";
+    if (!res.ok || type.includes("application/json")) {
+      const data = await res.json().catch(() => ({}));
+      throw new Error(data.error || "Trợ lý gặp lỗi. Hãy thử lại sau ít phút.");
+    }
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = "";
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      const lines = buffer.split("\n");
+      buffer = lines.pop();
+      for (const line of lines) {
+        const t = line.trim();
+        if (!t.startsWith("data:")) continue;
+        const payload = t.slice(5).trim();
+        if (payload === "[DONE]") continue;
+        try {
+          const json = JSON.parse(payload);
+          const delta = json.choices && json.choices[0] &&
+            json.choices[0].delta && json.choices[0].delta.content;
+          if (delta) {
+            reply += delta;
+            bubble.textContent = reply;
+            msgsEl.scrollTop = msgsEl.scrollHeight;
+          }
+        } catch (e) { /* bỏ qua dòng không phải JSON */ }
+      }
+    }
+    if (!reply) throw new Error("Trợ lý chưa trả lời được. Hãy hỏi lại.");
+    history.push({ role: "assistant", content: reply });
+  } catch (err) {
+    history.pop();
+    bubble.remove();
+    if (err.name === "AbortError") {
+      if (reply) { addMsg(reply + "\n(đã dừng)", "bot"); history.push({ role: "assistant", content: reply }); }
+      else addMsg("Đã dừng trả lời.", "bot");
+    } else {
+      addMsg(err.message || "Không kết nối được tới trợ lý. Kiểm tra mạng rồi thử lại.", "error");
+    }
+  } finally {
+    busy = false; aborter = null;
+    sendBtn.disabled = false; stopBtn.disabled = true;
+  }
+}
+</script>
+</body>
+</html>
